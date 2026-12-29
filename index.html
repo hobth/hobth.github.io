@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Wei, gwei and ether converter with address check</title>
+<meta name="description" content="Convert wei, gwei and ether exactly, work out a gas fee, and check an Ethereum address checksum. Runs in your browser with no wallet.">
+<link rel="canonical" href="https://hobth.github.io/">
+<meta property="og:title" content="Wei, gwei and ether converter with address check">
+<meta property="og:description" content="Exact unit conversion, gas fees and EIP-55 address checks. No wallet needed.">
+<meta property="og:url" content="https://hobth.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23465057'/%3E%3Crect x='5' y='6' width='22' height='9' fill='%23c9d6b5'/%3E%3Cpath d='M6 20h5v5H6zM14 20h5v5h-5zM22 20h5v5h-5z' fill='%23f3f4f2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Wei, gwei and ether</h1>
+<p class="lead">Type in any row. The other two follow, exact to the last wei.</p>
+<div class="device">
+  <div class="lcd"><label for="ether">Ether</label><input id="ether" inputmode="decimal" autocomplete="off" spellcheck="false" value="1"></div>
+  <div class="lcd"><label for="gwei">Gwei</label><input id="gwei" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+  <div class="lcd"><label for="wei">Wei</label><input id="wei" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+  <p class="msg" id="unitmsg" role="status"></p>
+</div>
+<p class="note">1 ether is 1,000,000,000 gwei. 1 gwei is 1,000,000,000 wei.</p>
+
+<div class="pair">
+<section>
+<h2>Gas fee</h2>
+<div class="two">
+<div><label for="gas">Gas used</label><input id="gas" inputmode="numeric" autocomplete="off" value="21000"></div>
+<div><label for="price">Gas price in gwei</label><input id="price" inputmode="decimal" autocomplete="off" value="20"></div>
+</div>
+<div id="feeout" class="read" role="status"></div>
+<p class="note">Fee = gas used × gas price. The starting values are examples, not current prices. Get both numbers from your wallet or a block explorer. For the total price per gas, add the base fee and the priority fee. Some layer 2 networks add other charges.</p>
+</section>
+
+<section>
+<h2>Address check</h2>
+<label for="addr">Public address</label>
+<input id="addr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" aria-describedby="never">
+<p class="never" id="never"><strong>Never paste a private key or recovery phrase</strong> here or on any website. An address is public. A key or phrase is not.</p>
+<div id="addrout" role="status"></div>
+</section>
+</div>
+<section class="about">
+<h2>What the address check tells you</h2>
+<p>EIP-55 hides a check in the capital letters of an address. If one character is mistyped, the capitals will almost always stop matching. A match means the address was probably copied correctly. It does not tell you who owns it, whether it is in use, or whether it is safe to pay.</p>
+<p>This page does not connect to a wallet or a network. What you type stays in this tab and is not saved.</p>
+</section>
+</main>
+<footer><p>Not affiliated with the Ethereum Foundation or any wallet. Not financial advice. <a href="https://github.com/hobth/hobth.github.io">Code on GitHub</a>, MIT license.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
