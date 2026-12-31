@@ -12,8 +12,16 @@
 <meta property="og:url" content="https://hobth.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23465057'/%3E%3Crect x='5' y='6' width='22' height='9' fill='%23c9d6b5'/%3E%3Cpath d='M6 20h5v5H6zM14 20h5v5h-5zM22 20h5v5h-5z' fill='%23f3f4f2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>hobth</strong> <span>Convert Ethereum units, work out a gas fee and check an address.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/hobth/hobth.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <main>
 <h1>Wei, gwei and ether</h1>
 <p class="lead">Type in any row. The other two follow, exact to the last wei.</p>
@@ -50,6 +58,33 @@
 <p>This page does not connect to a wallet or a network. What you type stays in this tab and is not saved.</p>
 </section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What are wei, gwei and ether?</h2><div>
+<p class="gd-lead">They are three sizes of the same money, like cents and dollars. Ether is the unit people talk about. Wei is the smallest piece, and one ether holds 1,000,000,000,000,000,000 of them. Gwei sits in the middle and is used for gas prices. With that many zeros, one slip makes a big difference.</p>
+<p>Type a value in any row and the other two follow, exact to the last wei. Below, you can multiply gas by its price to get a fee, and test whether an address was copied correctly. The page never connects to a wallet or a network.</p>
+<h3>Who it’s for</h3>
+<ul><li>Developers reading raw contract values</li><li>People checking what a transaction will cost</li><li>Anyone about to paste an address</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Convert</h3><p>Type in ether, gwei or wei. Commas between thousands are fine.</p></li>
+<li><h3>Work out a fee</h3><p>Enter the gas used and the gas price in gwei. The two are multiplied.</p></li>
+<li><h3>Check an address</h3><p>Paste a public address. The pattern of capital letters shows whether it was altered.</p></li>
+<li><h3>Never paste a secret</h3><p>Input that looks like a private key or recovery phrase is cleared, and you get a warning.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>A simple transfer</h3><p class="gd-l">You enter</p><pre tabindex="0">21,000 gas at 20 gwei</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">420,000 gwei
+0.00042 ether</pre><p>21,000 is the gas a basic ether transfer uses.</p></div>
+<div class="gd-ex"><h3>A small amount in every unit</h3><p class="gd-l">You enter</p><pre tabindex="0">0.05 ether</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">50,000,000 gwei
+50,000,000,000,000,000 wei</pre></div>
+<div class="gd-ex"><h3>One wrong character</h3><p class="gd-l">You enter</p><pre tabindex="0">0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAee</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Checksum does not match</pre><p>The correct address ends in d. One changed character is enough to break the pattern of capitals.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Is the gas price live?</h3>
+<p>No. The starting number is an example. Take the current price from your wallet or a block explorer.</p>
+<h3>My address is all lowercase. Is that a problem?</h3>
+<p>It can still be valid, but it carries no check. Copy a version with capitals if you can, so a typo would show.</p>
+<h3>Does a match mean the address is safe?</h3>
+<p>No. It means the address was probably copied correctly. It doesn’t tell you who owns it.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Not affiliated with the Ethereum Foundation or any wallet. Not financial advice. <a href="https://github.com/hobth/hobth.github.io">Code on GitHub</a>, MIT license.</p></footer>
 <script type="module" src="app.js"></script>
 </body>
